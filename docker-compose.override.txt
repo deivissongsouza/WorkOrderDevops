@@ -25,7 +25,7 @@ services:
       MYSQL_HOST: ${ALLOW_HOST}
       TZ: ${TZ}
     networks:
-      - sale-system
+      - work-order
     restart: unless-stopped
 
   mailhog:
@@ -35,7 +35,7 @@ services:
       - "8025:8025"     # Interface web
       - "1025:1025"     # SMTP
     networks:
-      - sale-system
+      - work-order
     restart: unless-stopped
 
   minio:
@@ -51,5 +51,5 @@ services:
       MINIO_ROOT_PASSWORD: minioadmin123
     command: server /data --console-address ":9001"
     networks:
-      - sale-system
+      - work-order
     restart: unless-stopped

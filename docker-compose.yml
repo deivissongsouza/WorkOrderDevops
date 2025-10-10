@@ -1,4 +1,4 @@
-name: word-order
+name: work-order
 services:
   php:
     build: .
@@ -6,7 +6,7 @@ services:
     volumes:
       - ./src:/var/www/html
     networks:
-      - word-order
+      - work-order
   nginx:
     image: nginx:1.27.4-alpine3.21
     container_name: server
@@ -19,8 +19,8 @@ services:
     depends_on:
       - php
     networks:
-      - word-order
+      - work-order
 
 networks:
-  word-order:
+  work-order:
     driver: bridge
